@@ -1,1 +1,1 @@
-Kişisel web sitesi yayın deposudur.
+Kişisel web sitemin yayın deposudur.
