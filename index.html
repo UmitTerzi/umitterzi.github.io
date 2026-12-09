@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kişisel Arşiv Salonu · Ümit Terzi</title>
+<meta name="description" content="Ümit Terzi: yazılar, videolar, fotoğraflar ve yapay zekâ destekli uygulamalar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕌%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--ink:#1d1a16;--mute:#6b6257;--card:#fbf8f2;--line:#dcd2c0;--ac:#b4472b;--ac2:#2f5d50}
+@media(prefers-color-scheme:dark){:root{--bg:#14110e;--ink:#efe7d8;--mute:#a39a8a;--card:#1e1a16;--line:#3a332a;--ac:#e07a52;--ac2:#7fb5a3}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(88px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+a{color:inherit}.w{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:6px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 30px #0003;max-width:calc(100% - 20px);overflow-x:auto}
+nav a{text-decoration:none;font-size:14px;font-weight:500;padding:9px 13px;border-radius:99px;white-space:nowrap}
+nav a.on{background:var(--ink);color:var(--bg)}
+@media(min-width:760px){body{padding-bottom:60px}nav{bottom:auto;top:16px}}
+.hero{min-height:92vh;display:grid;align-items:center;padding:90px 0 40px}
+.hg{display:grid;gap:36px;align-items:center}
+@media(min-width:820px){.hg{grid-template-columns:1.3fr .8fr}}
+.kick{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--ac);font-weight:600}
+h1{font-size:clamp(40px,8.5vw,92px);font-weight:700;margin:14px 0 18px;letter-spacing:-.02em}
+h1 i{font-weight:400;color:var(--ac)}
+.lead{color:var(--mute);max-width:34em;font-size:19px}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;border:2px solid var(--ink);padding:14px;max-width:340px;width:100%;justify-self:center;position:relative;background:var(--card)}
+.arch div{height:100%;border-radius:999px 999px 8px 8px;background:linear-gradient(170deg,var(--ac2),#14110e 70%);color:#f4efe6;display:grid;place-items:center;text-align:center;padding:28px 22px;font:italic 400 clamp(22px,3.4vw,30px)/1.3 Fraunces,serif}
+.arch div span{transition:opacity .6s}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.stats b{display:block;font:700 30px Fraunces,serif}.stats small{color:var(--mute);font-size:13px}
+section{padding:70px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sh h2{font-size:clamp(30px,5vw,50px)}.sh em{font:italic 400 16px Fraunces,serif;color:var(--ac);display:block;margin-bottom:4px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;border-radius:99px;border:1.5px solid var(--ink);transition:.2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--ac)}
+.card small{color:var(--ac);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font-size:22px}.card p{color:var(--mute);font-size:15px;flex:1}
+.card .go{font-weight:600;font-size:14px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{columns:2 150px;gap:10px}
+@media(min-width:760px){.ph{columns:4}}
+.ph img{width:100%;display:block;margin-bottom:10px;border-radius:12px;cursor:zoom-in;background:var(--line);transition:.2s}
+.ph img:hover{filter:brightness(1.08)}
+.note{color:var(--mute);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:14px}
+#lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.on{display:flex}#lb img{max-width:96vw;max-height:88vh;border-radius:8px}
+#lb button{position:absolute;background:#fff2;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+#lb .x{top:calc(14px + env(safe-area-inset-top));right:14px}#lb .p{left:10px}#lb .n{right:10px}
+.about{display:grid;gap:30px}@media(min-width:820px){.about{grid-template-columns:.8fr 1.2fr}}
+.about h2{font-size:clamp(34px,5vw,56px)}
+#about p{margin-bottom:1em;font-size:18px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 20px 10px}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+
+<nav id="nav"><a href="#top">Salon</a><a href="#yazilar">Yazılar</a><a href="#videolar">Videolar</a><a href="#fotograflar">Fotoğraflar</a><a href="#uygulamalar">Uygulamalar</a><a href="#hakkimda">Hakkımda</a></nav>
+
+<header class="hero" id="top"><div class="w hg">
+<div><div class="kick">Ümit Terzi'nin kişisel sitesi</div>
+<h1>Edebiyat, <i>Hikmet</i> ve Sanat Salonu</h1>
+<p class="lead">Yazdıklarım, çektiklerim, anlattıklarım ve yapay zekâyla birlikte kurduğum küçük araçlar: hepsi tek bir çatı altında.</p>
+<div class="stats"><div><b id="n1">–</b><small>yazı</small></div><div><b id="n2">–</b><small>uygulama</small></div><div><b id="n3">–</b><small>fotoğraf</small></div></div></div>
+<div class="arch rv"><div><span id="rot"></span></div></div>
+</div></header>
+
+<section id="yazilar"><div class="w">
+<div class="sh rv"><div><em>I. Salon</em><h2>Yazılar</h2></div><a class="btn" href="https://terziumit.blogspot.com/" target="_blank" rel="noopener">Tüm yazılar ↗</a></div>
+<div class="grid" id="posts"><p class="note">Yazılar yükleniyor…</p></div></div></section>
+
+<section id="videolar"><div class="w">
+<div class="sh rv"><div><em>II. Salon</em><h2>Videolar</h2></div><a class="btn" href="https://www.youtube.com/@umiTerzi" target="_blank" rel="noopener">YouTube kanalım ↗</a></div>
+<div class="vid rv"><iframe loading="lazy" title="Videolarım" src="https://www.youtube.com/embed/videoseries?list=UUPYXUzs-WdiOwGQFlDhQo7A" allow="accelerometer;encrypted-media;picture-in-picture" allowfullscreen></iframe></div></div></section>
+
+<section id="fotograflar"><div class="w">
+<div class="sh rv"><div><em>III. Salon</em><h2>Fotoğraflar</h2></div><a class="btn" href="https://photos.app.goo.gl/5ye9zWoVL8B4JPC87" target="_blank" rel="noopener">Tüm albüm ↗</a></div>
+<div class="ph" id="ph"></div><p class="note" id="phn" hidden>Galeri henüz hazır değil. Fotoğrafların tamamı için yukarıdaki albüm bağlantısını kullanabilirsin.</p></div></section>
+
+<section id="uygulamalar"><div class="w">
+<div class="sh rv"><div><em>IV. Salon</em><h2>Uygulamalar</h2></div><a class="btn" href="https://github.com/UmitTerzi" target="_blank" rel="noopener">Hepsi ↗</a></div>
+<div class="grid" id="apps"><p class="note">Uygulamalar yükleniyor…</p></div></div></section>
+
+<section id="hakkimda"><div class="w about">
+<h2 class="rv">Hakkımda</h2>
+<!-- HAKKIMDA METNİNİ BURADAN DEĞİŞTİR: her paragraf bir <p>...</p> satırıdır. Tırnak işareti serbesttir. -->
+<div id="about" class="rv">
+<p>Merhaba, ben Ümit Terzi. Din Kültürü ve Ahlak Bilgisi öğretmeniyim; gençlerle, kitaplarla ve fikirlerle iç içe bir hayat sürüyorum.</p>
+<p>Düşündüklerimi yazıya, gördüklerimi fotoğrafa, anlatmak istediklerimi videoya dökerim. Son zamanlarda ise ihtiyaç duyduğum küçük araçları yapay zekâ ile birlikte geliştiriyorum.</p>
+<p>Bu salon, hepsinin buluştuğu yer. Hoş geldiniz.</p>
+<div class="links"><a class="btn" href="https://terziumit.blogspot.com/" target="_blank" rel="noopener">Blog</a><a class="btn" href="https://www.youtube.com/@umiTerzi" target="_blank" rel="noopener">YouTube</a><a class="btn" href="https://github.com/UmitTerzi" target="_blank" rel="noopener">GitHub Pages</a></div>
+</div></div></section>
+
+<footer>© Ümit Terzi · Aralık,2026</footer>
+<div id="lb"><button class="x" aria-label="Kapat">×</button><button class="p" aria-label="Önceki">‹</button><img alt=""><button class="n" aria-label="Sonraki">›</button></div>
+
+<script>
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// Dönen sözler (arka kemerde). Tırnak sorunu olmasın diye ’ kullan veya metni “ ” ile yaz.
+const sozler=["Okumak, ruhun nefes almasıdır.","Her fotoğraf, durdurulmuş bir dua.","Yazmak, düşünceyi eve çağırmak.","Küçük araçlar, büyük kolaylıklar.","Bir çaba, bin temenniden değerlidir."];
+let si=0;const rot=$("#rot");rot.textContent=sozler[0];
+setInterval(()=>{rot.style.opacity=0;setTimeout(()=>{si=(si+1)%sozler.length;rot.textContent=sozler[si];rot.style.opacity=1},600)},4500);
+// Yazılar (Blogger akışı)
+window.__blog=d=>{const box=$("#posts"),es=(d.feed&&d.feed.entry)||[];box.textContent="";$("#n1").textContent=es.length;
+es.forEach(e=>{const l=(e.link.find(x=>x.rel==="alternate")||{}).href,t=new Date(e.published.$t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}),
+txt=new DOMParser().parseFromString((e.content||e.summary||{$t:""}).$t,"text/html").body.textContent.replace(/\s+/g," ").trim();
+const a=el("a","card rv");a.href=l;a.target="_blank";a.rel="noopener";
+a.append(el("small",0,t),el("h3",0,e.title.$t),el("p",0,txt.slice(0,150)+"…"),el("span","go","Oku →"));box.append(a);io.observe(a)})};
+const s=el("script");s.src="https://terziumit.blogspot.com/feeds/posts/default?alt=json-in-script&callback=__blog&max-results=50";
+s.onerror=()=>{$("#posts").innerHTML='<p class="note">Yazılar şu an yüklenemedi. Blog bağlantısını kullanabilirsin.</p>'};document.body.append(s);
+// Uygulamalar (GitHub)
+fetch("https://api.github.com/users/umitterzi/repos?per_page=100&sort=updated").then(r=>r.json()).then(rs=>{
+const box=$("#apps");box.textContent="";const L=rs.filter(r=>r.has_pages&&!r.fork&&r.name!=="umitterzi.github.io");$("#n2").textContent=L.length;
+L.forEach(r=>{const a=el("a","card rv");a.href="https://umitterzi.github.io/"+r.name+"/";a.target="_blank";a.rel="noopener";
+a.append(el("small",0,"Uygulama"),el("h3",0,r.name),el("p",0,r.description||""),el("span","go","Aç →"));box.append(a);io.observe(a)})}).catch(()=>{$("#apps").innerHTML='<p class="note">Uygulamalar şu an yüklenemedi. “Hepsi” düğmesini kullanabilirsin.</p>'});
+// Galeri (fotos/liste.json)
+let im=[],ci=0;const lb=$("#lb"),li=lb.querySelector("img");
+const show=i=>{ci=(i+im.length)%im.length;li.src="fotos/"+im[ci];lb.classList.add("on")};
+fetch("fotos/liste.json").then(r=>r.json()).then(L=>{im=L;$("#n3").textContent=L.length;const p=$("#ph");
+L.forEach((f,i)=>{const g=el("img");g.src="fotos/"+f;g.loading="lazy";g.alt="Fotoğraf "+(i+1);g.onclick=()=>show(i);p.append(g)})}).catch(()=>{$("#phn").hidden=false;$("#n3").textContent="0"});
+lb.querySelector(".x").onclick=()=>lb.classList.remove("on");lb.querySelector(".p").onclick=()=>show(ci-1);lb.querySelector(".n").onclick=()=>show(ci+1);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove("on")};
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")show(ci-1);if(e.key==="ArrowRight")show(ci+1)});
+let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX);lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(ci+(d<0?1:-1))});
+// Görünme animasyonu + menü vurgusu
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+const ls=[...document.querySelectorAll("nav a")],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("header[id],section[id]").forEach(x=>so.observe(x));
+</script></body></html>

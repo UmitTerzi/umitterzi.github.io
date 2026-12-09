@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeri Hazırlayıcı</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 20px;background:#f4efe6;color:#1d1a16}
+h1{font-family:Georgia,serif}button,label.b{display:inline-block;background:#1d1a16;color:#fff;border:0;border-radius:99px;padding:12px 22px;font:600 15px system-ui;cursor:pointer;margin:6px 6px 6px 0}
+button:disabled{opacity:.4}input{display:none}#log{margin-top:16px;font-size:15px;color:#6b6257}ol{padding-left:20px}</style></head><body>
+<h1>Galeri Hazırlayıcı</h1>
+<ol><li>Fotoğraflarını seç (hepsini birlikte).</li><li>“Hazırla” de; fotoğraflar küçültülür.</li><li>İnen <b>fotos.zip</b> dosyasını aç, içindeki <b>fotos</b> klasörünü index.html'in yanına koy ve siteyi Cloudflare'e yeniden yükle.</li></ol>
+<label class="b">Fotoğraf seç<input id="f" type="file" accept="image/*" multiple></label><button id="go" disabled>Hazırla ve indir</button>
+<div id="log">Henüz fotoğraf seçilmedi.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const f=document.getElementById("f"),go=document.getElementById("go"),log=document.getElementById("log");
+f.onchange=()=>{go.disabled=!f.files.length;log.textContent=f.files.length+" fotoğraf seçildi."};
+const big=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");
+c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(ok,"image/jpeg",.82)};i.onerror=no;i.src=u});
+go.onclick=async()=>{go.disabled=true;const z=new JSZip(),d=z.folder("fotos"),names=[];
+for(let n=0;n<f.files.length;n++){log.textContent="Küçültülüyor: "+(n+1)+" / "+f.files.length;
+try{const name=String(n+1).padStart(3,"0")+".jpg";d.file(name,await big(f.files[n]));names.push(name)}catch(e){}}
+d.file("liste.json",JSON.stringify(names));log.textContent="Paketleniyor…";
+const b=await z.generateAsync({type:"blob"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fotos.zip";a.click();
+log.textContent="Hazır: "+names.length+" fotoğraf. fotos.zip indirildi.";go.disabled=false};
+</script></body></html>
