@@ -63,7 +63,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 20px 10px
 
 <header class="hero" id="top"><div class="w hg">
 <div><div class="kick">Ümit Terzi'nin kişisel sitesi</div>
-<h1>Edebiyat, <i>Hikmet</i> ve Sanat Salonu</h1>
+<h1>Edebiyat, <i>Merak</i> ve Sanat Salonu</h1>
 <p class="lead">Yazdıklarım, çektiklerim, anlattıklarım ve yapay zekâyla birlikte kurduğum küçük araçlar: hepsi tek bir çatı altında.</p>
 <div class="stats"><div><b id="n1">–</b><small>yazı</small></div><div><b id="n2">–</b><small>uygulama</small></div><div><b id="n3">–</b><small>fotoğraf</small></div></div></div>
 <div class="arch rv"><div><span id="rot"></span></div></div>
@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 20px 10px
 <script>
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // Dönen sözler (arka kemerde). Tırnak sorunu olmasın diye ’ kullan veya metni “ ” ile yaz.
-const sozler=["Okumak, ruhun nefes almasıdır.","Her fotoğraf, durdurulmuş bir dua.","Yazmak, düşünceyi eve çağırmak.","Küçük araçlar, büyük kolaylıklar.","Bir çaba, bin temenniden değerlidir."];
+const sozler=["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ.","慈悲あまねく慈愛深きアッラーの御名において。","სახელითა ალლაჰისა, მოწყალისა, შემწყალებლისა.","૧. અલ્લાહના નામથી, (શરૂ કરું છું), જે અત્યંત કૃપાળુ અને દયાળુ છે.","С именем Аллаха Милостивого, Милосердного!","奉至仁至慈的真主之名","ด้วยพระนามของอัลลอฮฺ ผู้ทรงกรุณาปรานี ผู้ทรงเมตตาเสมอ","בשם אללה הרחמן הרחום","अल्लाह के नाम से, जो अत्यंत दयावान्, असीम दया वाला है।"];
 let si=0;const rot=$("#rot");rot.textContent=sozler[0];
 setInterval(()=>{rot.style.opacity=0;setTimeout(()=>{si=(si+1)%sozler.length;rot.textContent=sozler[si];rot.style.opacity=1},600)},4500);
 // Yazılar (Blogger akışı)
