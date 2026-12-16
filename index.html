@@ -60,6 +60,9 @@ body{counter-reset:s}section{counter-increment:s}section::after{content:"— " c
 .portre{width:100%;max-width:260px;border:1px solid var(--line);padding:6px;background:#f8f8f8}
 .arka h2{color:var(--surh)}.arka figure{margin:18px auto 0}@media(min-width:700px){.arka figure{margin-left:0}}.arka figure img{width:160px;height:160px;display:block;margin:auto}
 @media(max-width:520px){nav{padding-left:2px;padding-right:2px}nav a{font-size:14px;padding:6px 3px}}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:22px}
+.pl{font:inherit;line-height:1.3;color:inherit;background:none;border:1px solid var(--line);padding:6px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px}
+.pl img{width:100%;aspect-ratio:16/9;object-fit:cover}.pl small{color:var(--mute)}.pl[aria-pressed=true]{border-color:var(--surh);color:var(--surh)}
 </style></head><body>
 
 <nav id="nav"><a href="#top">Salon</a><a href="#yazilar">Yazılar</a><a href="#videolar">Videolar</a><a href="#fotograflar">Fotoğraflar</a><a href="#uygulamalar">Uygulamalar</a><a href="#hakkimda">Hakkımda</a></nav>
@@ -92,7 +95,7 @@ body{counter-reset:s}section{counter-increment:s}section::after{content:"— " c
 <div id="posts"><p class="note">Yazılar yükleniyor…</p></div></div></div></section>
 
 <section id="videolar"><div class="w sec"><div class="der"><h2>Videolar</h2><p>YouTube kanalımdaki yüklemeler.</p><a class="btn" href="https://www.youtube.com/@umiTerzi" target="_blank" rel="noopener">YouTube kanalım ↗</a></div><div>
-<div class="vid"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Videolarım" src="https://www.youtube.com/embed/videoseries?list=UULFPYXUzs-WdiOwGQFlDhQo7A" allow="accelerometer;encrypted-media;picture-in-picture" allowfullscreen></iframe></div></div></div></section>
+<div class="vid"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Videolarım" src="https://www.youtube.com/embed/videoseries?list=UULFPYXUzs-WdiOwGQFlDhQo7A" allow="accelerometer;encrypted-media;picture-in-picture" allowfullscreen></iframe></div><div class="pls" id="pls"></div></div></div></section>
 
 <section id="fotograflar"><div class="w sec"><div class="der"><h2>Fotoğraflar</h2><p>Gördüklerimden.</p><a class="btn" href="https://photos.app.goo.gl/5ye9zWoVL8B4JPC87" target="_blank" rel="noopener">Tüm albüm ↗</a></div><div>
 <div class="ph" id="ph"></div><button class="more" id="mph" hidden>Daha fazla fotoğraf</button><p class="note" id="phn" hidden>Galeri henüz hazır değil. Fotoğrafların tamamı için yukarıdaki albüm bağlantısını kullanabilirsin.</p></div></div></section>
@@ -136,6 +139,15 @@ s.onerror=()=>{$("#posts").innerHTML='<p class="note">Yazılar şu an yükleneme
 fetch("https://api.github.com/users/umitterzi/repos?per_page=100&sort=updated").then(r=>r.json()).then(rs=>{
 const box=$("#apps");box.textContent="";const L=rs.filter(r=>r.has_pages&&!r.fork&&r.name!=="umitterzi.github.io");$("#n2").textContent=L.length;
 L.forEach(r=>box.append(row("https://umitterzi.github.io/"+r.name+"/",r.name,"",r.description||"Tarayıcıda açılan bir uygulama.")))}).catch(()=>{$("#apps").innerHTML='<p class="note">Uygulamalar şu an yüklenemedi. “Hepsi” düğmesini kullanabilirsin.</p>'});
+// Oynatma listeleri (YouTube Data API). Anahtarınızı tırnakların arasına yapıştırın:
+const YT_KEY="AIzaSyBA4IE9qMXSVccLtjYVrJ5c3skVpvu5CNg";
+if(YT_KEY)(async()=>{let t="",ilk=true;const box=$("#pls"),fr=$(".vid iframe");
+do{const r=await fetch("https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&maxResults=50&channelId=UCPYXUzs-WdiOwGQFlDhQo7A&key="+YT_KEY+(t?"&pageToken="+t:""));
+if(!r.ok)throw new Error(r.status);const d=await r.json();t=d.nextPageToken;
+d.items.filter(p=>p.contentDetails.itemCount).forEach(p=>{const b=el("button","pl"),g=el("img");g.src=(p.snippet.thumbnails.medium||p.snippet.thumbnails.default).url;g.alt="";g.loading="lazy";
+b.append(g,el("span",0,p.snippet.title),el("small",0,p.contentDetails.itemCount+" video"));
+const sec=()=>{fr.src="https://www.youtube.com/embed/videoseries?list="+p.id;box.querySelectorAll(".pl").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+b.onclick=()=>{sec();fr.scrollIntoView({block:"center"})};box.append(b);if(ilk){ilk=false;sec()}})}while(t)})().catch(e=>console.warn("Oynatma listeleri alınamadı",e));
 // Galeri (fotos/liste.json)
 let im=[],ci=0;const lb=$("#lb"),li=lb.querySelector("img");
 const show=i=>{const yon=lb.classList.contains("on")?(i>ci?1:-1):0;ci=(i+im.length)%im.length;li.style.transformOrigin=yon<0?"right center":"left center";if(yon)li.onload=()=>yaprak(yon);else li.onload=null;li.src="fotos/"+im[ci];lb.classList.add("on")};
